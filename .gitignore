@@ -1,0 +1,64 @@
+# 数据文件
+*.srt
+!example.srt
+*.txt
+!requirements.txt
+*.md
+!README.md
+!prompt_minglilun.txt
+
+# 配置文件
+config.json
+
+# 输出目录
+整理后/
+转写稿/
+output/
+
+# 日志
+*.log
+processing_log_*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 虚拟环境
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# 项目特定
+example_output/
