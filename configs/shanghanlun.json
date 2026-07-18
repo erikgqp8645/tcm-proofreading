@@ -1,6 +1,0 @@
-{
-  "api_host": "https://api.deepseek.com",
-  "api_key": "YOUR_API_KEY_HERE",
-  "model": "deepseek-v4-pro",
-  "output_dir": "\u6574\u7406\u540e"
-}

@@ -1,11 +1,15 @@
 # 数据文件
 *.srt
-!example.srt
 *.txt
 !requirements.txt
-*.md
 !README.md
-!prompt_minglilun.txt
+!SKILL.md
+!prompt_*.txt
+
+# 经验文档(重要的 .md 文件需要保留)
+!case_*.md
+!batch_*.md
+!output_*.md
 
 # 配置文件
 config.json

@@ -1,0 +1,23 @@
+{
+  "_comment": "通用配置模板 · 请复制为 config.json 并填入真实 API key",
+  "_usage": "python3 scripts/tcm_proofreader.py --config config.json --course <neijing|shanghanlun|minglilun> ...",
+  "api_host": "https://api.deepseek.com",
+  "api_key": "YOUR_DEEPSEEK_API_KEY_HERE",
+  "model": "deepseek-v4-pro",
+
+  "_input_dir_note": "设置为你课程对应的讲稿目录",
+  "input_dir": "/Users/applemima1111/AiCoding/张弛老师讲稿",
+
+  "_output_dir_note": "整理后的输出目录(脚本会自动按课程名创建子目录)",
+  "output_dir": "/Users/applemima1111/AiCoding/张弛老师讲稿/整理后",
+
+  "max_tokens": 384000,
+
+  "_courses": {
+    "shanghanlun": "伤寒论 - prompt 引用【XX条】",
+    "neijing": "黄帝内经·素问 - prompt 引用【原文：...】",
+    "minglilun": "伤寒明理论 - prompt 引用 **\"原文\"**"
+  },
+
+  "_fallback_strategy": "如果 config.json 不存在,工具会自动读取本模板并提示填入 API key。如果 api_key 是占位符 (YOUR_ 前缀),工具会给出明确错误但不会中断执行(可手动查看)"
+}
