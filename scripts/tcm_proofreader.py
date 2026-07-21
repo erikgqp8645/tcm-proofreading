@@ -24,11 +24,12 @@ DEFAULT_CONFIG_PATH = SKILL_DIR / 'config.json'
 TEMPLATE_CONFIG_PATH = SKILL_DIR / 'config_template.json'
 PROMPTS_DIR = SKILL_DIR / 'references'
 
-# 三门课程对应 prompt 文件名
+# 四门课程对应 prompt 文件名
 COURSE_PROMPTS = {
     'shanghanlun': 'prompt_shanghanlun.txt',   # 伤寒论
     'neijing': 'prompt_neijing.txt',            # 黄帝内经·素问
     'minglilun': 'prompt_minglilun.txt',        # 伤寒明理论
+    'shennong': 'prompt_shennong.txt',          # 神农本草经
 }
 
 

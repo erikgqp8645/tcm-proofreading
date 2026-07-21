@@ -1,12 +1,12 @@
 ---
 name: tcm-proofreading
-description: Use this skill when the user asks about 中医讲稿校对 or 张驰老师课程整理 or 伤寒论/黄帝内经/伤寒明理论 自动校对. A source-grounded transcript cleanup tool that uses DeepSeek V4 Pro API to auto-correct voice-recognition errors in TCM lecture transcripts (伤寒论, 黄帝内经, 伤寒明理论) and embed 经典原文 citations in standardized format. Supports per-course specialized prompts (【XX条】 for 伤寒论, 【原文：...】 for 黄帝内经, **"xxx"** for 伤寒明理论) with intelligent config loading, dry-run mode, and macOS SSL compatibility.
+description: Use this skill when the user asks about 中医讲稿校对 or 张驰老师课程整理 or 伤寒论/黄帝内经/伤寒明理论/神农本草经 自动校对. A source-grounded transcript cleanup tool that uses DeepSeek V4 Pro API to auto-correct voice-recognition errors in TCM lecture transcripts (伤寒论, 黄帝内经, 伤寒明理论, 神农本草经) and embed 经典原文 citations in standardized format. Supports per-course specialized prompts (【XX条】 for 伤寒论, 【原文：...】 for 黄帝内经, **"xxx"** for 伤寒明理论, 【《本经》原文】 for 神农本草经) with intelligent config loading, dry-run mode, and macOS SSL compatibility.
 tags: [中医, 伤寒论, 黄帝内经, 伤寒明理论, 校对, DeepSeek, 张驰]
 ---
 
-# 中医讲稿校对工具(支持三门课程)
+# 中医讲稿校对工具(支持四门课程)
 
-基于 DeepSeek V4 Pro API,对张驰老师系列中医课程(伤寒论、黄帝内经、伤寒明理论)的语音转写稿进行智能校对,自动修复语音识别错误并补全经典原文。
+基于 DeepSeek V4 Pro API,对张驰老师系列中医课程(伤寒论、黄帝内经、伤寒明理论、神农本草经)的语音转写稿进行智能校对,自动修复语音识别错误并补全经典原文。
 
 ## 支持的课程
 
@@ -15,6 +15,7 @@ tags: [中医, 伤寒论, 黄帝内经, 伤寒明理论, 校对, DeepSeek, 张�
 | **伤寒论** | `references/prompt_shanghanlun.txt` | 【XX条】... | 按条文编号(第65条) |
 | **黄帝内经·素问** | `references/prompt_neijing.txt` | 【原文：...】 | 按篇章主题,修复古文同音字 |
 | **伤寒明理论** | `references/prompt_minglilun.txt` | **"xxx"**(加粗) | 按歌诀格式,成无己《伤寒明理论》专题 |
+| **神农本草经** | `references/prompt_shennong.txt` | 【《本经》原文】 | 按药物分类,补全《本经》原文 + 跨经典引用 + 人名书名校正 |
 
 ## 核心能力
 
@@ -121,15 +122,16 @@ tcm-proofreading/
 ├── LICENSE                               # MIT 许可证
 ├── requirements.txt                      # Python 依赖(可选)
 ├── config_template.json                  # 配置模板
-├── references/                           # 提示词文件(三门课程独立)
+├── references/                           # 提示词文件(四门课程独立)
 │   ├── prompt_shanghanlun.txt            # 伤寒论 prompt
 │   ├── prompt_neijing.txt                # 黄帝内经 prompt(最强约束)
 │   ├── prompt_minglilun.txt              # 伤寒明理论 prompt
+│   ├── prompt_shennong.txt               # 神农本草经 prompt
 │   ├── case_2026_07_13.md                # 实战案例:黄帝内经 037-045 共 9 篇
 │   ├── batch_progress_monitoring.md      # 进程监控经验
 │   └── output_size_diagnosis.md          # 字数减少问题诊断
 ├── scripts/
-│   ├── tcm_proofreader.py                # 主校对脚本(支持三门 + 智能配置)
+│   ├── tcm_proofreader.py                # 主校对脚本(支持四门 + 智能配置)
 │   └── README.md                          # 脚本说明
 └── examples/                             # 示例文件(可扩展)
     ├── shanghanlun_example.txt            # 占位(用户自行添加)
@@ -164,10 +166,11 @@ tcm-proofreading/
 ## 触发词
 
 - 「中医讲稿校对」「张驰老师讲稿整理」「语音转写稿整理」
-- 「伤寒论校对」「黄帝内经校对」「伤寒明理论校对」
-- 「素问」「灵枢」「原文补全」「条文补全」
+- 「伤寒论校对」「黄帝内经校对」「伤寒明理论校对」「神农本草经校对」
+- 「素问」「灵枢」「本经」「原文补全」「条文补全」
 - 「37 脉要精微论丙」「古文同音字修复」「【原文】格式」
 - 「徇齐」「敦敏」「耍而散」等内经常见错别字
+- 「陶弘景」「皇甫谧」「孙星衍」等神农本草经常引人物
 
 ## 故障排除
 
@@ -183,5 +186,6 @@ tcm-proofreading/
 
 ## 版本
 
+- **v2.1(2026-07-18)** — 新增《神农本草经》支持(prompt_shennong.txt + case-shennong.md),共 4 门课程
 - **v2.0(2026-07-17)** — 整合本地 tcm-neijing-proofreading + 远端 tcm-proofreading 仓库内容,支持三门课程,引入智能配置 + dry-run + 范围批处理 + macOS SSL workaround
 - **v1.0(2025-05-09)** — 远端 erikgqp8645/tcm-proofreading 初版,只支持单文件 .srt + 单课程(伤寒明理论)

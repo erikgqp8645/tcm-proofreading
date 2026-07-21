@@ -1,8 +1,8 @@
 # 中医讲稿校对工具 (tcm-proofreading)
 
-> **v2.0** · 基于 DeepSeek V4 Pro API · 支持三门张驰老师中医课程 · 工程化生产版本
+> **v2.1** · 基于 DeepSeek V4 Pro API · 支持四门张驰老师中医课程 · 工程化生产版本
 
-一个用于整理张驰老师中医课程语音转写稿的自动化工具,支持《伤寒论》《黄帝内经·素问》《伤寒明理论》三门经典课程的智能校对。
+一个用于整理张驰老师中医课程语音转写稿的自动化工具,支持《伤寒论》《金匮要略》《神农本草经》《黄帝内经·素问》《伤寒明理论》四门经典课程的智能校对。
 
 ## ✨ v2.0 重大更新
 
@@ -10,7 +10,7 @@
 
 | 维度 | v1.0 (旧) | v2.0 (新) |
 |---|---|---|
-| **支持课程** | 1 门(伤寒明理论) | **3 门**(伤寒论 / 黄帝内经 / 伤寒明理论) |
+| **支持课程** | 1 门(伤寒明理论) | **4 门**(伤寒论 / 金匮要略 / 神农本草经 / 黄帝内经 / 伤寒明理论) |
 | **配置加载** | 严格(必须 config.json) | **智能 fallback**(config.json → template.json) |
 | **占位符检测** | 无 | **有**(YOUR_ 前缀自动警告) |
 | **预览模式** | 无 | **dry-run 默认**(加 `--batch` 才执行) |
@@ -28,12 +28,14 @@
 | **伤寒论** | 71 | `references/prompt_shanghanlun.txt` | `【XX条】...` |
 | **黄帝内经·素问** | 34 | `references/prompt_neijing.txt` | `【原文：...】` |
 | **伤寒明理论** | 11 | `references/prompt_minglilun.txt` | `**"..."**(加粗)` |
+| **神农本草经** | 28 | `references/prompt_shennong.txt` | `【《本经》原文】...` |
 
 **核心能力(每门课程):**
 
 - **伤寒论**:自动识别并补全条文编号(第 65 条、第 28 条等)
 - **黄帝内经**:修复古文同音字错别字(`徇齐`→`伺齐`、`耍而散`→`奥而散`、`当消渴`→`当消环`)
 - **伤寒明理论**:保留"三首歌诀"格式,加粗经典原文引用
+- **神农本草经**:补全《本经》原文 + 《伤寒论》《金匮要略》等其他经典引用 + 纠正人名书名(陶弘景、皇甫谧、孙星衍等)
 
 ## 🚀 快速开始(60 秒)
 
@@ -129,6 +131,9 @@ python3 scripts/tcm_proofreader.py --course neijing --start 37 --end 45
 # 伤寒明理论:全部
 python3 scripts/tcm_proofreader.py --course minglilun --batch
 
+# 神农本草经:dry-run 1-28 讲
+python3 scripts/tcm_proofreader.py --course shennong --start 1 --end 28
+
 # 单文件 + 指定 config
 python3 scripts/tcm_proofreader.py --course neijing \
     --single "37.《黄帝内经·素问》脉要精微论丙.txt" \
@@ -169,7 +174,9 @@ tcm-proofreading/
 │   ├── prompt_shanghanlun.txt            # 伤寒论 prompt (2.4 KB)
 │   ├── prompt_neijing.txt                # 黄帝内经 prompt (6.5 KB,最强约束)
 │   ├── prompt_minglilun.txt              # 伤寒明理论 prompt (3.7 KB)
+│   ├── prompt_shennong.txt               # 神农本草经 prompt (4.7 KB)
 │   ├── case_2026_07_13.md                # 实战案例:037-045 共 9 篇校对日志
+│   ├── case-shennong.md                  # 神农本草经校对实战案例
 │   ├── batch_progress_monitoring.md      # 进程监控经验(process.poll 局限)
 │   └── output_size_diagnosis.md          # 字数减少问题诊断
 └── scripts/
@@ -260,6 +267,7 @@ config.json 存在?
 - 伤寒论 prompt:聚焦条文编号补全
 - 黄帝内经 prompt:聚焦古文同音字修复 + 【原文：】格式
 - 伤寒明理论 prompt:聚焦歌诀格式保留 + 加粗引用
+- 神农本草经 prompt:聚焦《本经》原文补全 + 跨经典引用 + 字数铁则保护
 
 互相不污染。
 
@@ -298,6 +306,7 @@ git pull origin main
 
 ## 📜 版本历史
 
+- **v2.1** (2026-07-18) — 新增《金匮要略》/《神农本草经》支持,共 4 门课程
 - **v2.0** (2026-07-17) — 三门课程支持、智能配置、dry-run、范围批处理、macOS 兼容
 - **v1.0** (2025-05-09) — 初版,只支持单文件 .srt + 单课程(伤寒明理论)
 
